@@ -17,7 +17,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: iHateCoins/Hacking-Sim
-          ref: 769cf95e796178767624489e0b9d9e3cb58bda07
+          ref: b4d794d978f6ac52fd345d253db0b69d7be14b92
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -28,6 +28,16 @@ jobs:
           bash research/llm/build-pack.sh slm-dist
           test -s slm-dist/metadata.json
           du -sh slm-dist
+      - name: Real Chromium cold offline inference
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory slm-dist >/tmp/slm-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in {1..30}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          browser=$(command -v google-chrome || command -v chromium || command -v chromium-browser)
+          node research/llm/smoke.mjs "$browser"
       - name: Upload downloadable research release
         uses: actions/upload-artifact@v4
         with:
