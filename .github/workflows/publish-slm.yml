@@ -1,0 +1,54 @@
+name: Publish SLM lab
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: greyline-research-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out pinned Greyline research source
+        uses: actions/checkout@v4
+        with:
+          repository: iHateCoins/Hacking-Sim
+          ref: 769cf95e796178767624489e0b9d9e3cb58bda07
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Assemble offline SLM lab
+        run: |
+          for f in research/llm/standalone/*.js; do node --check "$f"; done
+          bash research/llm/build-pack.sh slm-dist
+          test -s slm-dist/metadata.json
+          du -sh slm-dist
+      - name: Upload downloadable research release
+        uses: actions/upload-artifact@v4
+        with:
+          name: greyline-slm-pages
+          path: slm-dist/
+          include-hidden-files: true
+          retention-days: 30
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: slm-dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish research site
+        id: deployment
+        uses: actions/deploy-pages@v4
