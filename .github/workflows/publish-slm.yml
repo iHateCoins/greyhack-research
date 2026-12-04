@@ -11,18 +11,18 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 50
     steps:
       - name: Check out pinned Greyline research source
         uses: actions/checkout@v4
         with:
           repository: iHateCoins/Hacking-Sim
-          ref: 167bb8128f586c7a391743c97cf165bfd05c3d43
+          ref: 5cc43c3ee319f1bc4544c4c3a38aebe76274d29f
           persist-credentials: false
       - name: Verify Qwen 1.5B Q3_K_M research source revision
         run: |
           git rev-parse HEAD
-          test "$(git rev-parse HEAD)" = "167bb8128f586c7a391743c97cf165bfd05c3d43"
+          test "$(git rev-parse HEAD)" = "5cc43c3ee319f1bc4544c4c3a38aebe76274d29f"
           grep -F "'licence'" research/llm/build-pack.sh
       - uses: actions/setup-node@v4
         with:
@@ -33,7 +33,7 @@ jobs:
           bash research/llm/build-pack.sh slm-dist
           test -s slm-dist/metadata.json
           du -sh slm-dist
-      - name: Offline inference and six-method prompt comparison
+      - name: Offline inference, prompt refinement and channel comparisons
         shell: bash
         run: |
           set -euo pipefail
