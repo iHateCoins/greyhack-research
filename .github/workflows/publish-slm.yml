@@ -17,12 +17,12 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: iHateCoins/Hacking-Sim
-          ref: a2c3d90ba8399e2cb7e3a4504a4cea976f403416
+          ref: 167bb8128f586c7a391743c97cf165bfd05c3d43
           persist-credentials: false
       - name: Verify Qwen 1.5B Q3_K_M research source revision
         run: |
           git rev-parse HEAD
-          test "$(git rev-parse HEAD)" = "a2c3d90ba8399e2cb7e3a4504a4cea976f403416"
+          test "$(git rev-parse HEAD)" = "167bb8128f586c7a391743c97cf165bfd05c3d43"
           grep -F "'licence'" research/llm/build-pack.sh
       - uses: actions/setup-node@v4
         with:
@@ -33,7 +33,7 @@ jobs:
           bash research/llm/build-pack.sh slm-dist
           test -s slm-dist/metadata.json
           du -sh slm-dist
-      - name: Quick Chromium cold offline inference
+      - name: Offline inference and six-method prompt comparison
         shell: bash
         run: |
           set -euo pipefail
