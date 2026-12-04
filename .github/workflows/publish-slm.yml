@@ -17,12 +17,12 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: iHateCoins/Hacking-Sim
-          ref: 5cc43c3ee319f1bc4544c4c3a38aebe76274d29f
+          ref: 59c70a094ed999d97a3254709f88bc66b2a3d5c0
           persist-credentials: false
       - name: Verify Qwen 1.5B Q3_K_M research source revision
         run: |
           git rev-parse HEAD
-          test "$(git rev-parse HEAD)" = "5cc43c3ee319f1bc4544c4c3a38aebe76274d29f"
+          test "$(git rev-parse HEAD)" = "59c70a094ed999d97a3254709f88bc66b2a3d5c0"
           grep -F "'licence'" research/llm/build-pack.sh
       - uses: actions/setup-node@v4
         with:
@@ -33,7 +33,7 @@ jobs:
           bash research/llm/build-pack.sh slm-dist
           test -s slm-dist/metadata.json
           du -sh slm-dist
-      - name: Offline inference, prompt refinement and channel comparisons
+      - name: Offline v7 behavior, prefix reuse and upgrade verification
         shell: bash
         run: |
           set -euo pipefail
