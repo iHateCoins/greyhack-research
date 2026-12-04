@@ -17,7 +17,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: iHateCoins/Hacking-Sim
-          ref: b1b5f0dc0a59223a984f808c5655a0cfff1b954c
+          ref: 839bb9c17c488aa0f110254bc62d67b1e7f0f2a6
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
