@@ -17,12 +17,12 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: iHateCoins/Hacking-Sim
-          ref: 8d9f2f0bd49c65b24f427f3174f8778dcf8e5660
+          ref: b1258ebaf50f635c2c2e494e8b62806cbc9ebffe
           persist-credentials: false
       - name: Verify Wllama source revision
         run: |
           git rev-parse HEAD
-          test "$(git rev-parse HEAD)" = "8d9f2f0bd49c65b24f427f3174f8778dcf8e5660"
+          test "$(git rev-parse HEAD)" = "b1258ebaf50f635c2c2e494e8b62806cbc9ebffe"
           grep -F "'licence'" research/llm/build-pack.sh
       - uses: actions/setup-node@v4
         with:
