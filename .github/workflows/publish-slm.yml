@@ -17,12 +17,12 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: iHateCoins/Hacking-Sim
-          ref: e75a4a668247a757cf4c49b04ee458577bbf158a
+          ref: 1d80322cfa6f7a69f90dc900b5f61b62c2ba84a9
           persist-credentials: false
       - name: Verify LFM2.5 1.2B QAD-Q4_0 research source revision
         run: |
           git rev-parse HEAD
-          test "$(git rev-parse HEAD)" = "e75a4a668247a757cf4c49b04ee458577bbf158a"
+          test "$(git rev-parse HEAD)" = "1d80322cfa6f7a69f90dc900b5f61b62c2ba84a9"
           grep -F "'licence'" research/llm/build-pack.sh
       - uses: actions/setup-node@v4
         with:
@@ -33,7 +33,7 @@ jobs:
           bash research/llm/build-pack.sh slm-dist
           test -s slm-dist/metadata.json
           du -sh slm-dist
-      - name: Offline LFM2 generation, v7 channels and upgrade verification
+      - name: Offline LFM2 generation, V7/V8 structured comparisons and upgrade verification
         shell: bash
         run: |
           set -euo pipefail
