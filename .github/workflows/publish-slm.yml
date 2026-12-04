@@ -11,18 +11,18 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 50
     steps:
       - name: Check out pinned Greyline research source
         uses: actions/checkout@v4
         with:
           repository: iHateCoins/Hacking-Sim
-          ref: b1258ebaf50f635c2c2e494e8b62806cbc9ebffe
+          ref: 58fcc85749f370d052a2dcff4fee3357542ccb0f
           persist-credentials: false
-      - name: Verify Wllama source revision
+      - name: Verify Qwen research source revision
         run: |
           git rev-parse HEAD
-          test "$(git rev-parse HEAD)" = "b1258ebaf50f635c2c2e494e8b62806cbc9ebffe"
+          test "$(git rev-parse HEAD)" = "58fcc85749f370d052a2dcff4fee3357542ccb0f"
           grep -F "'licence'" research/llm/build-pack.sh
       - uses: actions/setup-node@v4
         with:
