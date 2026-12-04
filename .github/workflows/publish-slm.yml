@@ -11,18 +11,18 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 25
     steps:
       - name: Check out pinned Greyline research source
         uses: actions/checkout@v4
         with:
           repository: iHateCoins/Hacking-Sim
-          ref: ea02e9c71fd0690f7aa36d0327e83a2fea6ce266
+          ref: 8836a7f442f8b29369de85397a9dc2af064ce1d4
           persist-credentials: false
       - name: Verify Qwen 1.5B research source revision
         run: |
           git rev-parse HEAD
-          test "$(git rev-parse HEAD)" = "ea02e9c71fd0690f7aa36d0327e83a2fea6ce266"
+          test "$(git rev-parse HEAD)" = "8836a7f442f8b29369de85397a9dc2af064ce1d4"
           grep -F "'licence'" research/llm/build-pack.sh
       - uses: actions/setup-node@v4
         with:
@@ -33,7 +33,7 @@ jobs:
           bash research/llm/build-pack.sh slm-dist
           test -s slm-dist/metadata.json
           du -sh slm-dist
-      - name: Real Chromium cold offline inference
+      - name: Quick Chromium cold offline inference
         shell: bash
         run: |
           set -euo pipefail
