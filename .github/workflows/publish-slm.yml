@@ -17,12 +17,12 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: iHateCoins/Hacking-Sim
-          ref: 8836a7f442f8b29369de85397a9dc2af064ce1d4
+          ref: a2c3d90ba8399e2cb7e3a4504a4cea976f403416
           persist-credentials: false
-      - name: Verify Qwen 1.5B research source revision
+      - name: Verify Qwen 1.5B Q3_K_M research source revision
         run: |
           git rev-parse HEAD
-          test "$(git rev-parse HEAD)" = "8836a7f442f8b29369de85397a9dc2af064ce1d4"
+          test "$(git rev-parse HEAD)" = "a2c3d90ba8399e2cb7e3a4504a4cea976f403416"
           grep -F "'licence'" research/llm/build-pack.sh
       - uses: actions/setup-node@v4
         with:
