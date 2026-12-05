@@ -17,12 +17,12 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: iHateCoins/Hacking-Sim
-          ref: 3ef54e437f873686ac51a2062515f95e9229c6ca
+          ref: 5d5289d0bbcb6b173e152d6cd4743dd047aa924f
           persist-credentials: false
       - name: Verify LFM2.5 1.2B QAD-Q4_0 research source revision
         run: |
           git rev-parse HEAD
-          test "$(git rev-parse HEAD)" = "3ef54e437f873686ac51a2062515f95e9229c6ca"
+          test "$(git rev-parse HEAD)" = "5d5289d0bbcb6b173e152d6cd4743dd047aa924f"
           grep -F "'licence'" research/llm/build-pack.sh
       - uses: actions/setup-node@v4
         with:
@@ -33,7 +33,7 @@ jobs:
           bash research/llm/build-pack.sh slm-dist
           test -s slm-dist/metadata.json
           du -sh slm-dist
-      - name: V12.1 offline city inference and upgrade verification
+      - name: V12.2 offline city inference and upgrade verification
         shell: bash
         run: |
           set -euo pipefail
