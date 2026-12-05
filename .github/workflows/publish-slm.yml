@@ -17,12 +17,12 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: iHateCoins/Hacking-Sim
-          ref: 669a033c178860804bcd5f5ba6efbee995f8b1ac
+          ref: 259de7ec1f9a37c58a520035f32854c657872cd9
           persist-credentials: false
       - name: Verify LFM2.5 1.2B QAD-Q4_0 research source revision
         run: |
           git rev-parse HEAD
-          test "$(git rev-parse HEAD)" = "669a033c178860804bcd5f5ba6efbee995f8b1ac"
+          test "$(git rev-parse HEAD)" = "259de7ec1f9a37c58a520035f32854c657872cd9"
           grep -F "'licence'" research/llm/build-pack.sh
       - uses: actions/setup-node@v4
         with:
@@ -33,7 +33,7 @@ jobs:
           bash research/llm/build-pack.sh slm-dist
           test -s slm-dist/metadata.json
           du -sh slm-dist
-      - name: V14.3.1 channel refinement and quick offline V4 CPU playable release gate
+      - name: V14.3.2 final quality policy and quick offline V4 CPU playable release gate
         timeout-minutes: 6
         shell: bash
         run: |
