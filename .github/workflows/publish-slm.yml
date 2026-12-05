@@ -17,12 +17,12 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: iHateCoins/Hacking-Sim
-          ref: 42db9370e4e139906709858fb93ffb136e3e8852
+          ref: 221a461b82e8146edd53d354fbf58dd04845a673
           persist-credentials: false
       - name: Verify LFM2.5 1.2B QAD-Q4_0 research source revision
         run: |
           git rev-parse HEAD
-          test "$(git rev-parse HEAD)" = "42db9370e4e139906709858fb93ffb136e3e8852"
+          test "$(git rev-parse HEAD)" = "221a461b82e8146edd53d354fbf58dd04845a673"
           grep -F "'licence'" research/llm/build-pack.sh
       - uses: actions/setup-node@v4
         with:
